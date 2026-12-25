@@ -507,6 +507,9 @@ export function createApp(deps: CreateAppDeps = {}): Hono {
             : {}),
         },
         ratesSource: estimate.ratesSource,
+        // The freshness gate must read the same clock the rates were aged
+        // with; an injected `now` (tests, offline replays) applies here too.
+        ...(ratesOptions?.now ? { now: ratesOptions.now } : {}),
         ...(ackCriticalStale !== undefined ? { ackCriticalStale } : {}),
       });
       return c.json(frozen);

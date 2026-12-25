@@ -94,10 +94,18 @@ describe("price ledger — every billable rate is accounted for", () => {
 });
 
 describe("price ledger — age drives re-crawling", () => {
+  // Clocks are anchored to the ledger's own check dates, not to a fixed day:
+  // every real re-crawl moves `verifiedAt`, and a hard-coded clock would then
+  // sit before the check and break these tests.
+  const DAY_MS = 86_400_000;
+  const daysAfter = (iso: string, days: number) =>
+    new Date(Date.parse(iso) + days * DAY_MS);
+
   it("age is measured from the last check, and never-checked is infinite", () => {
     const row = validationForMeter("eh-standard-tu", LEDGER);
     expect(row).toBeDefined();
-    expect(validationAgeDays(row!, NOW)).toBe(5);
+    expect(row!.verifiedAt).toBeTruthy();
+    expect(validationAgeDays(row!, daysAfter(row!.verifiedAt!, 5))).toBe(5);
     expect(
       validationAgeDays(
         { ...row!, verifiedAt: null, blockedReason: undefined },
@@ -108,10 +116,16 @@ describe("price ledger — age drives re-crawling", () => {
 
   it("a row past its window is queued for re-crawl; a fresh one is not", () => {
     const row = validationForMeter("eh-standard-tu", LEDGER)!;
-    const wayLater = new Date("2026-12-01T00:00:00.000Z");
-    expect(isValidationStale(row, LEDGER, NOW)).toBe(false);
+    const fresh = daysAfter(row.verifiedAt!, 5);
+    const wayLater = daysAfter(row.verifiedAt!, 400);
+    expect(isValidationStale(row, LEDGER, fresh)).toBe(false);
     expect(isValidationStale(row, LEDGER, wayLater)).toBe(true);
-    expect(staleValidations(LEDGER, NOW)).toStrictEqual([]);
+    // One day after the oldest check, every row is inside its window.
+    const oldest = LEDGER.meters
+      .map((r) => r.verifiedAt ?? r.lastAttemptedAt)
+      .filter((d): d is string => Boolean(d))
+      .sort()[0]!;
+    expect(staleValidations(LEDGER, daysAfter(oldest, 1))).toStrictEqual([]);
     expect(staleValidations(LEDGER, wayLater).length).toBeGreaterThan(0);
   });
 

@@ -16,6 +16,7 @@
  * runs in production when `GCP_BILLING_API_KEY` is set, and which therefore has
  * never been covered here before.
  */
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   createGcpRatesAdapter,
@@ -29,7 +30,18 @@ const NOW = new Date("2026-08-12T00:00:00.000Z");
 
 /** A meter the crawler-verified GCP fallback document prices above zero. */
 const VERIFIED_METER = "gcs-standard-storage";
-const VERIFIED_PRICE = 0.022;
+/** Read from the fallback file, so a re-verified price does not break this test. */
+const VERIFIED_PRICE: number = (
+  JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../cost-engine/src/providers/gcp/fallback-prices.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  ) as { meters: { meterId: string; unitPrice: number }[] }
+).meters.find((m) => m.meterId === VERIFIED_METER)!.unitPrice;
 
 /**
  * Build an app whose GCP adapter runs its **live** path against a stub catalog.

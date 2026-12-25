@@ -1,5 +1,26 @@
 # Cost model changelog
 
+## 2026-11-20 - quarterly price re-check; GCS Standard storage was the dual-region rate
+
+All 34 ledger rows re-checked on 2026-11-20 (they were 102 days old, past the
+30/90-day windows). 21 rows re-crawled from the Azure Retail Prices and AWS
+Price List APIs: every price unchanged. 13 `official-doc` rows re-read from the
+vendor pages' HTML (Kinesis, Pub/Sub, Cloud Storage, network, Cloud Run, disk,
+Artifact Registry, general-purpose VM pricing); quotes are in each row's probe.
+
+Two corrections:
+
+- `gcs-standard-storage` 0.022 → **0.020**. The pricing page's region table,
+  Iowa (us-central1) selected, lists Standard storage at $0.000027397 per
+  GiB-hour = $0.0200 per GiB-month (730 h). $0.022 is the us-central1
+  **dual-region** rate ($0.000030137 per GiB-hour); the 2026-08-10 change below
+  took it from the page's dual-region example sentence. The storage-capacity line of GCP
+  audit-log estimates drops by 9.1 % (0.020 / 0.022).
+- `gce-outpost-scanner` 0.067 → **0.06701142**, the exact on-demand list price
+  of e2-standard-2 in us-central1 (now read from
+  cloud.google.com/products/compute/pricing/general-purpose; the VM page no
+  longer carries E2 prices).
+
 ## 2026-08-10e - estimates say which numbers they guessed
 
 A default nobody sees is a guess presented as a fact. The results panel
@@ -89,7 +110,7 @@ AWS Price List API, GCP pricing docs):
 - `blob-hot-lrs-write-10k` 0.055 → **0.05** (Azure retail: Hot LRS Write Operations)
 - `s3-put-10k` 0.005 → **0.05** (repo held the per-1,000 price under a per-10k id)
 - `s3-get-10k` 0.0004 → **0.004** (same 10x unit error)
-- `gcs-standard-storage` 0.020 → **0.022** (us-central1 Standard)
+- `gcs-standard-storage` 0.020 → **0.022** (us-central1 Standard) — *reverted 2026-11-20: 0.022 is the dual-region rate*
 - `pubsub-message-delivery` 0.04 → **0.0390625** (official SKU is $40/TiB)
 
 Four meters were found not to exist in any vendor price list

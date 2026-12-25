@@ -9,7 +9,7 @@
   "verdicts": {
     "verified": "Observed official price equals the claimed price within tolerance, and the units line up.",
     "mismatch": "Official source has a different price or a different unit denominator than claimed. Estimate is wrong until fixed.",
-    "unsupported-meter": "The official price list has no such meter. The number is a proxy invented by this repo \u2014 it must not be presented as a vendor price.",
+    "unsupported-meter": "The official price list has no such meter. The number is a proxy invented by this repo — it must not be presented as a vendor price.",
     "proxy": "Number is officially correct but is sourced from a different service's price list than the meterId/sourceUrl claims.",
     "unverified": "Not yet checked against an official source."
   },
@@ -33,7 +33,7 @@
         "skuName": "Standard",
         "productName": "Event Hubs"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/event-hubs/",
       "notes": "TF azure/data sets sku=Standard capacity=1 auto_inflate max 20."
     },
@@ -56,7 +56,7 @@
         "skuName": "Standard",
         "productName": "Event Hubs"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/event-hubs/"
     },
     {
@@ -78,9 +78,14 @@
         "unitPrice": 0.0208,
         "unitOfMeasure": "1 GB/Month",
         "skuName": "Hot LRS",
-        "productName": "Blob Storage"
+        "productName": "Blob Storage",
+        "tiersSeen": [
+          0.0208,
+          0.019968,
+          0.019136
+        ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/",
       "notes": "First capacity tier (0-50TB). Retail also lists 0.019968 / 0.019136 for higher tiers; estimator prices the first tier only.",
       "claimedTiers": [
@@ -118,7 +123,7 @@
         "skuName": "Hot LRS",
         "productName": "Blob Storage"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/",
       "notes": "Corrected 2026-08-10: repo previously claimed 0.055, retail says 0.05."
     },
@@ -147,7 +152,7 @@
           0.004
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/"
     },
     {
@@ -170,7 +175,7 @@
         "skuName": "Snapshots LRS",
         "productName": "Standard HDD Managed Disks"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/managed-disks/",
       "notes": "Standard HDD LRS snapshot tier. Premium/SSD-backed snapshots bill 0.132-0.198 per GB-month; estimator assumes the Standard HDD tier."
     },
@@ -195,9 +200,9 @@
         "skuName": "D2s v3",
         "productName": "Virtual Machines DSv3 Series"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/",
-      "notes": "Linux on-demand D2s v3. The Windows meter is 0.188/hour \u2014 do not mix."
+      "notes": "Linux on-demand D2s v3. The Windows meter is 0.188/hour — do not mix."
     },
     {
       "meterId": "azure-egress-gb",
@@ -230,13 +235,13 @@
           0.04
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/bandwidth/",
       "notes": "First paid tier after the 100 GB/month free allowance. Estimator does not model the free allowance.",
       "claimedTiers": [
         {
           "fromUnits": 0,
-          "unitPrice": 0.0
+          "unitPrice": 0
         },
         {
           "fromUnits": 100,
@@ -281,7 +286,7 @@
           0.004
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/",
       "dimension": "ops",
       "notes": "Price is per 10k operations, NOT per GB. DSPM must convert scanned GB to read operations via an explicit object-size assumption. Superseded by blob-hot-lrs-read-10k + blob-hot-lrs-list-10k when DSPM moved to operation-based pricing (2026-08-10). The price itself was real; the way it was used was not.",
@@ -306,9 +311,9 @@
         "note": "no USD Consumption item matched serviceName=Container Registry meterName=* unitOfMeasure=1 GB in eastus",
         "assertionHeld": true
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/container-registry/",
-      "notes": "ACR egress is billed through the Bandwidth service, and same-region pulls are not charged. 0.01/GB matches no Azure SKU. ACR publishes no per-GB pull charge; registry SKU and storage are pre-existing customer cost. Retired 2026-08-10 \u2014 registry scanning now bills azure-egress-gb, and only when crossRegionPull.",
+      "notes": "ACR egress is billed through the Bandwidth service, and same-region pulls are not charged. 0.01/GB matches no Azure SKU. ACR publishes no per-GB pull charge; registry SKU and storage are pre-existing customer cost. Retired 2026-08-10 — registry scanning now bills azure-egress-gb, and only when crossRegionPull.",
       "retired": true
     },
     {
@@ -332,7 +337,7 @@
         "productName": "Functions",
         "derivedClaimedUnitPrice": 0.19999999999999998
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/functions/",
       "notes": "Retail quotes 0.000002 per 10 executions = 0.20 per million. Free grant of 1M executions/month is not modelled."
     },
@@ -356,7 +361,7 @@
         "skuName": "Hot LRS",
         "productName": "Blob Storage"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/",
       "dimension": "ops",
       "notes": "List Blobs bills as 'List and create container', a dearer class than a read. DSPM pays ceil(objects/5000) of these to enumerate the estate."
@@ -370,13 +375,13 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "$0.015 per hour"
+        "quote": "One shard costs $0.015 per hour (pricing example, US East; region table not in page text)"
       },
       "observed": {
         "unitPrice": 0.015,
         "unitOfMeasure": "shard-hour"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/kinesis/data-streams/pricing/",
       "notes": "Provisioned mode. One shard = 1 MB/s write, ~1000 records/s."
     },
@@ -389,14 +394,14 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "$0.014 per million PUT payload units; a PUT Payload Unit is 25 KB"
+        "quote": "1 million PUT Payload Units cost $0.014; a PUT Payload Unit is a 25 KB chunk"
       },
       "observed": {
         "unitPrice": 0.014,
         "unitOfMeasure": "million-payload-units",
         "payloadUnitKb": 25
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/kinesis/data-streams/pricing/"
     },
     {
@@ -425,7 +430,7 @@
           0.023
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/s3/pricing/",
       "claimedTiers": [
         {
@@ -466,9 +471,9 @@
           5e-06
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/s3/pricing/",
-      "notes": "Corrected 2026-08-10: repo carried the per-1,000 price (0.005) under a per-10k meterId \u2014 a 10x understatement."
+      "notes": "Corrected 2026-08-10: repo carried the per-1,000 price (0.005) under a per-10k meterId — a 10x understatement."
     },
     {
       "meterId": "s3-get-10k",
@@ -494,7 +499,7 @@
           4e-07
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/s3/pricing/",
       "notes": "Corrected 2026-08-10: repo carried 0.0004 (the per-1,000 figure) under a per-10k meterId."
     },
@@ -516,7 +521,7 @@
         "unitOfMeasure": "GB-Mo",
         "description": "$0.05 per GB-Month of snapshot data stored - US East (Northern Virginia)"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/ebs/pricing/"
     },
     {
@@ -541,7 +546,7 @@
         "unitOfMeasure": "Hrs",
         "description": "$0.0416 per On Demand Linux t3.medium Instance Hour"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/ec2/pricing/on-demand/"
     },
     {
@@ -564,7 +569,7 @@
         "unitOfMeasure": "GB",
         "description": "$0.090 per GB - first 10 TB / month data transfer out beyond the global free tier"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/ec2/pricing/on-demand/",
       "notes": "Tiers beyond 10 TB drop to 0.085 / 0.070 / 0.050. Estimator prices the first tier only.",
       "claimedTiers": [
@@ -610,7 +615,7 @@
           2e-07
         ]
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/lambda/pricing/",
       "notes": "Request charge only. GB-second duration (0.0000166667) is not modelled by the scan estimator."
     },
@@ -633,7 +638,7 @@
         "note": "no priced GB dimension matched usagetype=Retrieval-Standard in offer AmazonS3",
         "assertionHeld": true
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/s3/pricing/",
       "notes": "DSPM S3 scanning really costs GET requests (Requests-Tier2) plus egress if the scanner is out-of-region. S3 Standard has no retrieval fee. Retired 2026-08-10 when DSPM moved to s3-get-10k + s3-put-10k.",
       "retired": true
@@ -659,9 +664,9 @@
         "unitOfMeasure": "GB",
         "description": "$0.090 per GB - first 10 TB / month data transfer out beyond the global free tier"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://aws.amazon.com/ecr/pricing/",
-      "notes": "Numerically right, wrongly attributed. Same-region pulls are free, which the estimator already models via crossRegionPull=false. The AmazonECR offer has no data-transfer meter. Retired 2026-08-10 \u2014 registry scanning now bills aws-egress-gb directly, so the number is no longer attributed to the wrong service.",
+      "notes": "Numerically right, wrongly attributed. Same-region pulls are free, which the estimator already models via crossRegionPull=false. The AmazonECR offer has no data-transfer meter. Retired 2026-08-10 — registry scanning now bills aws-egress-gb directly, so the number is no longer attributed to the wrong service.",
       "retired": true
     },
     {
@@ -673,7 +678,7 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "$40 per TiB in all Google Cloud regions",
+        "quote": "After that, the price is $40 per TiB in all Google Cloud regions.",
         "scaleToClaimed": 0.0009765625
       },
       "observed": {
@@ -681,7 +686,7 @@
         "unitOfMeasure": "TiB",
         "derivedPerGib": 0.0390625
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/pubsub/pricing",
       "notes": "Corrected 2026-08-10: repo used a rounded 0.04/GiB (2.4% high). Official SKU is per TiB; 40/1024 = 0.0390625. First 10 GiB/month per billing account is free and is not modelled."
     },
@@ -694,33 +699,33 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Storage costs of $0.27 per GiB-month are charged for when a snapshot of a subscription is created"
+        "quote": "Storage costs of $0.27 per GiB-month are charged for the following"
       },
       "observed": {
         "unitPrice": 0.27,
         "unitOfMeasure": "GiB-month"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/pubsub/pricing"
     },
     {
       "meterId": "gcs-standard-storage",
       "provider": "gcp",
       "region": "us-central1",
-      "claimedUnitPrice": 0.022,
+      "claimedUnitPrice": 0.02,
       "claimedUnit": "GB-month",
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Standard storage in us-central1 is billed at $0.022 per GB per month"
+        "quote": "Region table, Iowa (us-central1) selected: Standard storage $0.000027397 / 1 gibibyte hour (x 730 h = $0.0200 / GiB-month). Dual-region us-central1 is $0.000030137 / GiB-hour = $0.022."
       },
       "observed": {
-        "unitPrice": 0.022,
+        "unitPrice": 0.02,
         "unitOfMeasure": "GB-month"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/storage/pricing",
-      "notes": "Corrected 2026-08-10: repo claimed 0.020, which is the pre-2024 regional rate."
+      "notes": "CORRECTED 2026-11-20: 0.022 -> 0.02 from the official page text. Corrected 2026-08-10: repo claimed 0.020, which is the pre-2024 regional rate."
     },
     {
       "meterId": "gcs-class-a-10k",
@@ -731,7 +736,7 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Class A operations: $0.005 per 1,000 operations",
+        "quote": "Single region, Standard storage: Class A operations, flat namespace (per 1,000 operations) $0.005",
         "scaleToClaimed": 10
       },
       "observed": {
@@ -739,7 +744,7 @@
         "unitOfMeasure": "1k-ops",
         "derivedPer10k": 0.05
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/storage/pricing"
     },
     {
@@ -751,13 +756,13 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Class B operations: $0.004 per 10,000 operations"
+        "quote": "Single region, Standard storage: Class B operations, flat namespace (per 1,000 operations) $0.0004"
       },
       "observed": {
         "unitPrice": 0.004,
         "unitOfMeasure": "10k-ops"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/storage/pricing"
     },
     {
@@ -769,13 +774,13 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Premium tier internet data transfer out, first tier: $0.12 per GiB"
+        "quote": "Premium Tier internet data transfer out TO North America: 0-1 GiB $0.00 (Free); 1 gibibyte to 1,024 gibibyte $0.12 / 1 gibibyte"
       },
       "observed": {
         "unitPrice": 0.12,
         "unitOfMeasure": "GiB"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/vpc/network-pricing",
       "notes": "Premium network tier, first pricing tier. Standard tier and higher volume tiers are cheaper and are not modelled."
     },
@@ -788,13 +793,13 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "$0.40 per million requests"
+        "quote": "Requests (per 1,000,000) ... $0.40 (Tier 1, request-based billing)"
       },
       "observed": {
         "unitPrice": 0.4,
         "unitOfMeasure": "million-request"
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/run/pricing",
       "notes": "Request charge only; vCPU-second and GiB-second are not modelled by the scan estimator."
     },
@@ -807,14 +812,14 @@
       "verdict": "verified",
       "method": "official-doc",
       "probe": {
-        "quote": "Storage costs for Persistent Disk and Hyperdisk snapshots charge only for the total size of the snapshot. Snapshots are incremental, containing only the data changed since the previous snapshot."
+        "quote": "us-central1 region (where the standard snapshot storage rate and standard snapshot recycle bin storage rate are both $0.05 per GB per month)"
       },
       "observed": {
         "unitPrice": 0.05,
         "unitOfMeasure": "GB-month",
         "note": "MODEL CORRECTED 2026-08-11: standard snapshot storage is a SINGLE flat rate on total (compressed, incremental) snapshot size, NOT priced by source disk type. The prior ledger claim ('priced as the underlying disk type, so a single constant cannot be correct') is refuted by docs.cloud.google.com/compute/docs/disks/snapshots: 'charge only for the total size of the snapshot'. VALUE CORRECTED: the prior 0.026/GB-month is the pre-2023 regional price; GCP raised us-central1 regional standard snapshot storage to 0.05/GB-month on 2023-04-01. Value taken from that documented price change and corroborating secondary sources; NOT machine-verified because cloud.google.com/compute/disks-image-pricing renders its price table client-side."
       },
-      "verifiedAt": "2026-08-11",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/compute/disks-image-pricing",
       "notes": "VERIFIED via method=official-doc (not a machine API — GCP publishes no keyless machine-readable price feed: the old cloudpricingcalculator.appspot.com/static/data/pricelist.json is decommissioned (404), the Cloud Billing Catalog API requires a key, and the pricing page is client-rendered). The authoritative vendor source is the official doc itself: us-central1 regional standard-snapshot storage is 0.05/GB-month per GCP's 2023-04-01 price change, corroborated by multiple independent price references. method=official-doc carries a 90-day maxAge, so this is re-read by a human on schedule rather than auto-crawled. Archive snapshots (a separate SKU, not modelled here) are 0.019 regional / 0.024 multi-regional."
     },
@@ -827,13 +832,13 @@
       "verdict": "unsupported-meter",
       "method": "official-doc",
       "probe": {
-        "quote": "Data reads from Cloud Storage by a service in the same region are not charged; internet egress is $0.12/GiB"
+        "quote": "Data transfer within Google Cloud is free when data moves within the same location (US-EAST1 to US-EAST1)"
       },
       "observed": {
         "unitPrice": null,
         "note": "Cloud Storage has no per-GB read charge. 0.12/GB is the internet egress rate reused as a read rate; in-region scanning would really cost Class B operations only."
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/storage/pricing",
       "notes": "DSPM GCS scanning should be priced as Class B ops (gcs-class-b-10k) plus egress only when the scanner is out-of-region. Cloud Storage has no per-GB read charge. Retired 2026-08-10 when DSPM moved to gcs-class-b-10k + gcs-class-a-10k.",
       "retired": true
@@ -847,38 +852,38 @@
       "verdict": "proxy",
       "method": "official-doc",
       "probe": {
-        "quote": "Artifact Registry network egress is billed at standard Compute Engine network rates; same-region egress is free"
+        "quote": "Data moves within the same location ... $0.00 (Free) / 1 gibibyte; internet egress uses Premium tier pricing"
       },
       "observed": {
         "unitPrice": 0.12,
         "unitOfMeasure": "GiB",
         "note": "Number equals the VPC premium-tier internet egress rate, not an Artifact Registry SKU."
       },
-      "verifiedAt": "2026-08-10",
+      "verifiedAt": "2026-11-20",
       "sourceUrl": "https://cloud.google.com/artifact-registry/pricing",
-      "notes": "Numerically right for cross-region/internet pulls, wrongly attributed to the Artifact Registry price list. Artifact Registry egress bills at standard network rates. Retired 2026-08-10 \u2014 registry scanning now bills gcp-egress-gb directly.",
+      "notes": "Numerically right for cross-region/internet pulls, wrongly attributed to the Artifact Registry price list. Artifact Registry egress bills at standard network rates. Retired 2026-08-10 — registry scanning now bills gcp-egress-gb directly.",
       "retired": true
     },
     {
       "meterId": "gce-outpost-scanner",
       "provider": "gcp",
       "region": "us-central1",
-      "claimedUnitPrice": 0.067,
+      "claimedUnitPrice": 0.06701142,
       "claimedUnit": "hour",
       "verdict": "verified",
       "method": "official-doc",
       "machineType": "e2-standard-2",
       "probe": {
-        "quote": "e2-standard-2 (2 vCPU, 8 GiB) on-demand list price us-central1 = $0.067/hour; spot $0.0402; the ephemeral per-scan VM is billed at on-demand, not the sustained-use rate."
+        "quote": "e2-standard-2 2 8 GiB $0.06701142 / 1 hour (Default on-demand, region dropdown Iowa (us-central1) aria-selected)"
       },
       "observed": {
-        "unitPrice": 0.067,
+        "unitPrice": 0.06701142,
         "unitOfMeasure": "hour",
-        "note": "SKU NAMED + VALUE CORRECTED 2026-08-11. The scanner machine type is now e2-standard-2 (2 vCPU / 8 GiB), the GCP analogue of Azure D2s v3 (2 vCPU / 8 GB); AWS t3.medium is smaller (2 vCPU / 4 GB). On-demand us-central1 list = $0.067/hour (corroborated by gcloud-compute.com and instances.vantage.sh). The prior 0.0475/hour was neither the on-demand ($0.067) nor spot ($0.0402) rate \u2014 it approximated the sustained-use-discounted rate (~0.067 x 0.71), which is WRONG for this meter: the outpost scanner runs a couple of hours per scan (computeCost = rate x scansPerMonth x hoursPerScan), far below the sustained-use threshold, so it is billed at on-demand."
+        "note": "SKU NAMED + VALUE CORRECTED 2026-08-11. The scanner machine type is now e2-standard-2 (2 vCPU / 8 GiB), the GCP analogue of Azure D2s v3 (2 vCPU / 8 GB); AWS t3.medium is smaller (2 vCPU / 4 GB). On-demand us-central1 list = $0.067/hour (corroborated by gcloud-compute.com and instances.vantage.sh). The prior 0.0475/hour was neither the on-demand ($0.067) nor spot ($0.0402) rate — it approximated the sustained-use-discounted rate (~0.067 x 0.71), which is WRONG for this meter: the outpost scanner runs a couple of hours per scan (computeCost = rate x scansPerMonth x hoursPerScan), far below the sustained-use threshold, so it is billed at on-demand."
       },
-      "verifiedAt": "2026-08-11",
-      "sourceUrl": "https://cloud.google.com/compute/vm-instance-pricing",
-      "notes": "VERIFIED via method=official-doc. The authoritative vendor source is GCP's own VM instance pricing: e2-standard-2 (2 vCPU / 8 GiB) on-demand us-central1 list = 0.067/hour, corroborated by multiple independent price references (DevZero, economize.cloud 48.92/mo \u00f7 730h, Vantage, CloudPrice). Billed at on-demand (not sustained-use) because the outpost scanner runs only a couple of hours per scan, far below the sustained-use threshold. No keyless machine-readable GCP feed exists (page client-rendered; Catalog API needs a key; the old appspot pricelist.json is decommissioned), so verification is by official-doc citation with a 90-day human re-read cadence, not an auto-crawl."
+      "verifiedAt": "2026-11-20",
+      "sourceUrl": "https://cloud.google.com/products/compute/pricing/general-purpose",
+      "notes": "CORRECTED 2026-11-20: 0.067 -> 0.06701142 from the official page text. VERIFIED via method=official-doc. The authoritative vendor source is GCP's own VM instance pricing: e2-standard-2 (2 vCPU / 8 GiB) on-demand us-central1 list = 0.067/hour, corroborated by multiple independent price references (DevZero, economize.cloud 48.92/mo ÷ 730h, Vantage, CloudPrice). Billed at on-demand (not sustained-use) because the outpost scanner runs only a couple of hours per scan, far below the sustained-use threshold. No keyless machine-readable GCP feed exists (page client-rendered; Catalog API needs a key; the old appspot pricelist.json is decommissioned), so verification is by official-doc citation with a 90-day human re-read cadence, not an auto-crawl."
     }
   ]
 }

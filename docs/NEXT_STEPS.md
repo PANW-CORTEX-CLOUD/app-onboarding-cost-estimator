@@ -1,6 +1,6 @@
 # What is true, what is not, and what to do next
 
-Status of the cost estimator's correctness work as of **2026-08-10**.
+Status of the cost estimator's correctness work as of **2026-08-10**; every price re-checked **2026-11-20** (see COST_MODEL_CHANGELOG).
 
 Every rate the estimator can bill was compared against the provider's own
 price list on that date. The results live in
@@ -38,7 +38,7 @@ exceptions are forced to Low-confidence bands and each raises a named warning.
 | `blob-hot-lrs-write-10k` (Azure) | 0.055 | **0.05** | Retail Prices API: `Hot LRS Write Operations` is $0.05 per 10K. |
 | `s3-put-10k` (AWS) | 0.005 | **0.05** | The repo held the per-**1,000** price under a per-**10k** meter id — a 10× understatement. |
 | `s3-get-10k` (AWS) | 0.0004 | **0.004** | Same mistake: `Requests-Tier2` is $0.004 per 10,000. |
-| `gcs-standard-storage` (GCP) | 0.020 | **0.022** | 0.020 is the pre-2024 regional rate; us-central1 Standard is $0.022/GB-month. |
+| `gcs-standard-storage` (GCP) | 0.022 | **0.020** | Corrected 2026-11-20: the region table (us-central1) lists $0.000027397/GiB-hour = $0.020/GiB-month; 0.022 is the dual-region rate. |
 | `pubsub-message-delivery` (GCP) | 0.04 | **0.0390625** | The official SKU is $40 per **TiB**; 40/1024, not a rounded 0.04. |
 
 ### Prices that are still not real
